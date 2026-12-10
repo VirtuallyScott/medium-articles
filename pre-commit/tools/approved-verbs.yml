@@ -3,7 +3,7 @@
 # Source of truth for verb-noun naming validation
 # Used by: Shell scripts, Python scripts, and Ansible playbooks
 # Inspired by PowerShell verb-noun discipline
-# See: ../NAMING-STANDARD.md
+# See: ../../NAMING-STANDARD.md
 
 approved_verbs:
   - apply

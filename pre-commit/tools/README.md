@@ -2,213 +2,240 @@
 
 This directory contains linting and validation tools for enforcing organizational standards.
 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) when, and only when, they appear in all capitals, as shown here.
+
+The full rules are in [NAMING-STANDARD.md](../../NAMING-STANDARD.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+---
+
 ## Files
 
+### Ansible Tools
+
+- **`lint-rules/`** - Custom ansible-lint rules directory
+- **`validate-ansible.sh`** - Runs ansible-lint on Ansible playbooks
+
 ### Configuration
+
 - **`approved-verbs.yml`** - Source of truth for approved verbs used in verb-noun naming conventions
 
-### Shell Script Tools
-- **`validate-shell.sh`** - Runs ShellCheck on all shell scripts
-- **`validate-shell-naming.py`** - Validates shell script naming conventions
-
 ### Python Script Tools
-- **`validate-python.sh`** - Runs Python linters (flake8, pylint, or ruff)
-- **`validate-python-naming.py`** - Validates Python script naming conventions
 
-### Ansible Tools
-- **`validate-ansible.sh`** - Runs ansible-lint on Ansible playbooks
-- **`lint-rules/`** - Custom ansible-lint rules directory
+- **`validate-python-naming.py`** - Validates Python script naming conventions
+- **`validate-python.sh`** - Runs Python linters (flake8, pylint, and ruff, whichever are installed)
+
+### Shell Script Tools
+
+- **`validate-shell-naming.py`** - Validates shell script naming conventions
+- **`validate-shell.sh`** - Runs ShellCheck on all shell scripts
 
 ---
 
 ## Naming Conventions
 
-All scripts (shell, Python, and Ansible) must follow the **verb-noun** naming pattern with approved verbs.
+All scripts (shell, Python, and Ansible) MUST follow the **verb-noun** naming pattern with an approved verb.
 
 ### Approved Verbs
 
 See [`approved-verbs.yml`](approved-verbs.yml) for the source of truth.
 
 Current approved verbs (alphabetized):
+
 - apply, audit, bootstrap, build, cleanup, configure, create, deploy, destroy
 - disable, enable, harden, initialize, install, migrate, promote, publish
 - register, remove, rotate, sync, test, update, upgrade, validate, verify
 
-**Verbs to avoid (too generic):** do, fix, run
-
 **Nouns and adjectives to avoid:** misc (adjective), stuff (noun), temp (adjective)
+
+**Verbs to avoid (too generic):** do, fix, run
 
 ---
 
-## Shell Scripts
+## Ansible Playbooks
 
-### Requirements
-- Must follow `verb-noun.sh` pattern
-- Use lowercase only
-- Use hyphens as separators (not underscores)
-- Start with an approved verb
-- Must have `.sh` extension
+### Playbook requirements
 
-### Valid Examples
-```bash
-✓ build-image.sh
-✓ deploy-application.sh
-✓ configure-network.sh
-✓ validate-release.sh
-✓ rotate-secrets.sh
+- Names MUST follow the `verb-noun.yml` pattern.
+- Names MUST be lowercase.
+- Names MUST start with an approved verb.
+- Names MUST use hyphens as separators, not underscores.
+- Files MUST have a `.yml` or `.yaml` extension.
+- Playbooks MUST live in a `playbooks/` directory; the rule checks only files there.
+
+### Playbook valid examples
+
+```yaml
+✓ build-image.yml
+✓ configure-network.yml
+✓ deploy-application.yml
+✓ rotate-secrets.yml
+✓ validate-release.yml
 ```
 
-### Invalid Examples
-```bash
-✗ run-stuff.sh           # 'run' is not an approved verb
-✗ BuildImage.sh          # Not lowercase
-✗ deploy_app.sh          # Uses underscores instead of hyphens
-✗ main.sh                # Doesn't follow verb-noun pattern
-✗ do-things.sh           # 'do' is not an approved verb
+### Playbook invalid examples
+
+```yaml
+✗ BuildImage.yml         # Not lowercase
+✗ deploy_app.yml         # Uses underscores instead of hyphens
+✗ do-things.yml          # 'do' is not an approved verb
+✗ main.yml               # Doesn't follow verb-noun pattern
+✗ run-stuff.yml          # 'run' is not an approved verb
 ```
 
-### Manual Validation
+### Playbook manual validation
 
-Check naming convention:
-```bash
-python3 tools/validate-shell-naming.py path/to/script.sh
-```
+Run from the `pre-commit/` directory, so ansible-lint finds `.ansible-lint` and loads the custom rules:
 
-Run ShellCheck:
 ```bash
-bash tools/validate-shell.sh
+ansible-lint ansible/
 ```
 
 ---
 
 ## Python Scripts
 
-### Requirements
-- Must follow `verb-noun.py` pattern
-- Use lowercase only
-- Use hyphens as separators (not underscores)
-- Start with an approved verb
-- Must have `.py` extension
+### Python requirements
 
-**Exceptions:** The following files are automatically skipped from naming validation:
+- Names MUST follow the `verb-noun.py` pattern.
+- Names MUST be lowercase.
+- Names MUST start with an approved verb.
+- Names MUST use hyphens as separators, not underscores.
+- Files MUST have a `.py` extension.
+
+**Exceptions:** These files are skipped by naming validation (the full list is in [NAMING-STANDARD.md](../../NAMING-STANDARD.md)):
+
 - `__init__.py`, `__main__.py` - Python package files
-- `setup.py`, `conftest.py`, `manage.py` - Configuration files
-- `test_*.py`, `*_test.py` - Test files
-- Files in `venv/`, `.venv/`, `build/`, `dist/` directories
+- `conftest.py`, `manage.py`, `setup.py` - Configuration files
+- `*_test.py`, `test_*.py` - Test files
+- Files in `build/`, `dist/`, `.venv/` and `venv/` directories
 
-### Valid Examples
+### Python valid examples
+
 ```python
 ✓ build-package.py
-✓ deploy-service.py
-✓ validate-config.py
-✓ migrate-database.py
 ✓ create-user.py
+✓ deploy-service.py
+✓ migrate-database.py
+✓ validate-config.py
 ```
 
-### Invalid Examples
+### Python invalid examples
+
 ```python
-✗ run-stuff.py           # 'run' is not an approved verb
 ✗ BuildPackage.py        # Not lowercase
 ✗ deploy_app.py          # Uses underscores instead of hyphens
-✗ main.py                # Doesn't follow verb-noun pattern
 ✗ do-things.py           # 'do' is not an approved verb
+✗ main.py                # Doesn't follow verb-noun pattern
+✗ run-stuff.py           # 'run' is not an approved verb
 ```
 
-### Manual Validation
+### Python manual validation
 
-Check naming convention:
+Run from the `pre-commit/` directory:
+
 ```bash
+# Check naming convention
 python3 tools/validate-python-naming.py path/to/script.py
-```
 
-Run Python linters:
-```bash
+# Run Python linters
 bash tools/validate-python.sh
 ```
 
 ---
 
-## Ansible Playbooks
+## Shell Scripts
 
-### Requirements
-- Must follow `verb-noun.yml` pattern
-- Use lowercase only
-- Use hyphens as separators (not underscores)
-- Start with an approved verb
-- Must have `.yml` or `.yaml` extension
+### Shell requirements
 
-### Valid Examples
-```yaml
-✓ build-image.yml
-✓ deploy-application.yml
-✓ configure-network.yml
-✓ validate-release.yml
-✓ rotate-secrets.yml
-```
+- Names MUST follow the `verb-noun.sh` pattern.
+- Names MUST be lowercase.
+- Names MUST start with an approved verb.
+- Names MUST use hyphens as separators, not underscores.
+- Files MUST have a `.sh` extension.
 
-### Invalid Examples
-```yaml
-✗ run-stuff.yml          # 'run' is not an approved verb
-✗ BuildImage.yml         # Not lowercase
-✗ deploy_app.yml         # Uses underscores instead of hyphens
-✗ main.yml               # Doesn't follow verb-noun pattern
-✗ do-things.yml          # 'do' is not an approved verb
-```
+### Shell valid examples
 
-### Manual Validation
-
-Run ansible-lint:
 ```bash
-ansible-lint ansible/
+✓ build-image.sh
+✓ configure-network.sh
+✓ deploy-application.sh
+✓ rotate-secrets.sh
+✓ validate-release.sh
 ```
 
-Or use the helper script:
+### Shell invalid examples
+
 ```bash
-bash tools/validate-ansible.sh
+✗ BuildImage.sh          # Not lowercase
+✗ deploy_app.sh          # Uses underscores instead of hyphens
+✗ do-things.sh           # 'do' is not an approved verb
+✗ main.sh                # Doesn't follow verb-noun pattern
+✗ run-stuff.sh           # 'run' is not an approved verb
+```
+
+### Shell manual validation
+
+Run from the `pre-commit/` directory:
+
+```bash
+# Check naming convention
+python3 tools/validate-shell-naming.py path/to/script.sh
+
+# Run ShellCheck
+bash tools/validate-shell.sh
 ```
 
 ---
 
 ## Pre-commit Integration
 
-All checks are integrated with pre-commit. Install pre-commit hooks:
+The hook configuration lives at `pre-commit/.pre-commit-config.yaml`. Commands MUST be run from the repository root and MUST pass the configuration with `-c`.
+
+Installing the git hook is RECOMMENDED:
 
 ```bash
-pre-commit install
+pre-commit install -c pre-commit/.pre-commit-config.yaml
 ```
 
 Run all checks:
+
 ```bash
-pre-commit run --all-files
+pre-commit run -c pre-commit/.pre-commit-config.yaml --all-files
 ```
 
 Run specific checks:
+
 ```bash
-# Shell scripts
-pre-commit run shellcheck --all-files
-pre-commit run shell-naming --all-files
+# Ansible
+pre-commit run -c pre-commit/.pre-commit-config.yaml ansible-lint --all-files
 
 # Python scripts
-pre-commit run python-lint --all-files
-pre-commit run python-naming --all-files
+pre-commit run -c pre-commit/.pre-commit-config.yaml python-lint --all-files
+pre-commit run -c pre-commit/.pre-commit-config.yaml python-naming --all-files
 
-# Ansible
-pre-commit run ansible-lint --all-files
+# Shell scripts
+pre-commit run -c pre-commit/.pre-commit-config.yaml shell-naming --all-files
+pre-commit run -c pre-commit/.pre-commit-config.yaml shellcheck --all-files
 ```
 
 ---
 
 ## Adding New Approved Verbs
 
-1. Edit `tools/approved-verbs.yml`
-2. Add the new verb in alphabetical order under `approved_verbs:`
-3. Optionally document rejected words for reference: real but vague verbs under `avoid_verbs:`, nouns and adjectives under `avoid_nouns_and_adjectives:`
-4. All validators will automatically pick up the change
+1. The merge request MUST explain why no existing verb fits.
+2. The verb MUST be added to `approved_verbs:` in `tools/approved-verbs.yml`, in alphabetical order.
+3. The verb lists in this file and in [NAMING-STANDARD.md](../../NAMING-STANDARD.md) MUST be updated to match.
+4. The hardcoded fallback lists in `validate-python-naming.py`, `validate-shell-naming.py` and `lint-rules/playbook_naming.py` MUST be updated to match.
+5. Documenting rejected words is OPTIONAL: real but vague verbs go under `avoid_verbs:`, nouns and adjectives under `avoid_nouns_and_adjectives:`.
+
+All validators pick up changes to the YAML file automatically.
 
 Example:
+
 ```yaml
 approved_verbs:
   - apply
+  - audit
   - backup  # <-- New verb added
   - bootstrap
   # ... rest of verbs
@@ -220,7 +247,34 @@ approved_verbs:
 
 ### Required Tools
 
+**For Ansible:**
+
+```bash
+pip install ansible-lint ansible-core
+# or
+brew install ansible-lint
+```
+
+**For Pre-commit:**
+
+```bash
+pip install pre-commit
+# or
+brew install pre-commit
+```
+
+**For Python** (at least one linter MUST be installed):
+
+```bash
+pip install flake8
+pip install pylint
+pip install ruff
+# or
+brew install ruff
+```
+
 **For Shell Scripts:**
+
 ```bash
 # macOS
 brew install shellcheck
@@ -230,49 +284,30 @@ apt-get install shellcheck  # Debian/Ubuntu
 yum install shellcheck      # RHEL/CentOS
 ```
 
-**For Python:**
-```bash
-# Choose one or more linters
-pip install flake8
-pip install pylint
-pip install ruff
-# or
-brew install ruff
-```
-
-**For Ansible:**
-```bash
-pip install ansible-lint ansible-core
-# or
-brew install ansible-lint
-```
-
-**For Pre-commit:**
-```bash
-pip install pre-commit
-# or
-brew install pre-commit
-```
-
 ### Python Dependencies
 
-The naming validators require PyYAML:
+The naming validators read `approved-verbs.yml` with PyYAML. Through pre-commit, PyYAML is installed automatically. Installing it yourself is OPTIONAL and only matters for manual runs:
+
 ```bash
 pip install pyyaml
 ```
+
+Without PyYAML the validators still run, but they use a built-in copy of the verb list and print a warning.
 
 ---
 
 ## Philosophy
 
 This naming convention follows the **PowerShell verb-noun discipline**, which:
-- Improves discoverability
-- Makes intent clear from the filename
+
 - Enables autocomplete-friendly organization
+- Improves discoverability
 - Maintains consistency across teams
+- Makes intent clear from the file name
 - Prevents vague names like "run-stuff" or "misc-things"
 
 By enforcing approved verbs, we ensure:
+
 - **Clarity**: Scripts have specific, well-defined purposes
 - **Consistency**: Similar actions use similar verbs across the codebase
 - **Maintainability**: New team members can quickly understand what scripts do

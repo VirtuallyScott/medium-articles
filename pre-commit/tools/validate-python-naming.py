@@ -47,8 +47,8 @@ def should_skip(filepath: Path) -> bool:
     parts = filepath.parts
 
     # Skip special Python files
-    if filename in ['__init__.py', '__main__.py', 'setup.py', 'conftest.py',
-                    'manage.py', 'wsgi.py', 'asgi.py']:
+    if filename in ['asgi.py', 'conftest.py', '__init__.py', '__main__.py',
+                    'manage.py', 'setup.py', 'wsgi.py']:
         return True
 
     # Skip test files (common patterns)
@@ -56,9 +56,9 @@ def should_skip(filepath: Path) -> bool:
         return True
 
     # Skip files in common directories to ignore
-    skip_dirs = {'venv', 'env', '.venv', 'node_modules', 'build', 'dist',
-                 '.tox', '__pycache__', '.pytest_cache', 'site-packages',
-                 'lint-rules'}  # Skip custom ansible lint rules
+    skip_dirs = {'build', 'dist', 'env', 'lint-rules',  # lint-rules: custom ansible-lint rules
+                 'node_modules', '__pycache__', '.pytest_cache', 'site-packages',
+                 '.tox', '.venv', 'venv'}
     if any(skip_dir in parts for skip_dir in skip_dirs):
         return True
 
