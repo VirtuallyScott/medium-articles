@@ -190,11 +190,16 @@ Use clear, intentional verbs for all scripts (shell, Python, and Ansible playboo
 
 ### Avoid
 
-- run
+Generic verbs that do not convey clear intent:
+
 - do
 - fix
-- stuff
+- run
+
+Nouns and adjectives often misused as the first word of a name (a name must start with a verb):
+
 - misc
+- stuff
 - temp
 
 If a new verb is needed, propose and document it.

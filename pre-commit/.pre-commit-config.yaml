@@ -13,7 +13,7 @@ repos:
       - id: ansible-lint
         name: Ansible-lint
         description: Run ansible-lint on ansible/ directory
-        entry: bash -c 'if [ -d "pre-commit/ansible" ]; then ansible-lint pre-commit/ansible/; fi'
+        entry: bash -c 'if [ -d "pre-commit/ansible" ]; then ansible-lint -c pre-commit/.ansible-lint pre-commit/ansible/; fi'
         language: system
         always_run: true
         pass_filenames: false
@@ -29,8 +29,9 @@ repos:
       - id: shell-naming
         name: Shell Script Naming Convention
         description: Enforce verb-noun.sh naming with approved verbs
-        entry: python3 pre-commit/tools/validate-shell-naming.py
-        language: system
+        entry: python pre-commit/tools/validate-shell-naming.py
+        language: python
+        additional_dependencies: [pyyaml]
         types: [shell]
         pass_filenames: true
 
@@ -45,7 +46,8 @@ repos:
       - id: python-naming
         name: Python Script Naming Convention
         description: Enforce verb-noun.py naming with approved verbs
-        entry: python3 pre-commit/tools/validate-python-naming.py
-        language: system
+        entry: python pre-commit/tools/validate-python-naming.py
+        language: python
+        additional_dependencies: [pyyaml]
         types: [python]
         pass_filenames: true

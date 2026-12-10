@@ -9,19 +9,20 @@ import sys
 from pathlib import Path
 from typing import List, Set, Tuple
 
-import yaml
-
 
 def load_approved_verbs() -> Set[str]:
     """Load approved verbs from YAML configuration file."""
     verbs_file = Path(__file__).parent / "approved-verbs.yml"
 
     try:
+        import yaml  # pylint: disable=import-outside-toplevel
+
         with open(verbs_file, 'r', encoding='utf-8') as f:
             data = yaml.safe_load(f)
             return set(data.get('approved_verbs', []))
-    except Exception:
-        print(f"Warning: Could not load verbs file: {verbs_file}", file=sys.stderr)
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        print(f"Warning: Could not load verbs file {verbs_file} ({exc}); "
+              "using built-in fallback list", file=sys.stderr)
         # Fallback to hardcoded verbs if file cannot be loaded
         return {
             "apply", "audit", "bootstrap", "build", "cleanup",

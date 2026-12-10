@@ -33,13 +33,21 @@ approved_verbs:
   - validate
   - verify
 
-# Verbs to avoid (for reference)
-# These are too generic and don't convey clear intent, nor are all "verbs" in the traditional sense,
-# but are commonly misused in script naming.
+# Verbs to avoid (for reference only; not read by validators)
+# Real verbs that are too generic to convey clear intent.
+# Any first word not in approved_verbs is already rejected.
 avoid_verbs:
   - do
   - fix
-  - misc
   - run
+
+# Nouns and adjectives commonly misused as the first word of a script name
+# (for reference only; not read by validators).
+# A name must start with a verb, so these always fail verb-noun naming.
+#   misc  - abbreviation of "miscellaneous" (adjective)
+#   stuff - noun
+#   temp  - abbreviation of "temporary" (adjective) / noun
+avoid_nouns_and_adjectives:
+  - misc
   - stuff
   - temp

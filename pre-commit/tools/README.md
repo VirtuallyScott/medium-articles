@@ -34,7 +34,9 @@ Current approved verbs (alphabetized):
 - disable, enable, harden, initialize, install, migrate, promote, publish
 - register, remove, rotate, sync, test, update, upgrade, validate, verify
 
-**Verbs to avoid:** do, fix, misc, run, stuff, temp
+**Verbs to avoid (too generic):** do, fix, run
+
+**Nouns and adjectives to avoid:** misc (adjective), stuff (noun), temp (adjective)
 
 ---
 
@@ -200,7 +202,7 @@ pre-commit run ansible-lint --all-files
 
 1. Edit `tools/approved-verbs.yml`
 2. Add the new verb in alphabetical order under `approved_verbs:`
-3. Optionally add deprecated verbs to `avoid_verbs:` for documentation
+3. Optionally document rejected words for reference: real but vague verbs under `avoid_verbs:`, nouns and adjectives under `avoid_nouns_and_adjectives:`
 4. All validators will automatically pick up the change
 
 Example:
