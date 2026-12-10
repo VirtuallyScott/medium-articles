@@ -9,19 +9,20 @@ import sys
 from pathlib import Path
 from typing import List, Set, Tuple
 
-import yaml
-
 
 def load_approved_verbs() -> Set[str]:
     """Load approved verbs from YAML configuration file."""
     verbs_file = Path(__file__).parent / "approved-verbs.yml"
 
     try:
+        import yaml  # pylint: disable=import-outside-toplevel
+
         with open(verbs_file, 'r', encoding='utf-8') as f:
             data = yaml.safe_load(f)
             return set(data.get('approved_verbs', []))
-    except Exception:
-        print(f"Warning: Could not load verbs file: {verbs_file}", file=sys.stderr)
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        print(f"Warning: Could not load verbs file {verbs_file} ({exc}); "
+              "using built-in fallback list", file=sys.stderr)
         # Fallback to hardcoded verbs if file cannot be loaded
         return {
             "apply", "audit", "bootstrap", "build", "cleanup",
@@ -46,8 +47,8 @@ def should_skip(filepath: Path) -> bool:
     parts = filepath.parts
 
     # Skip special Python files
-    if filename in ['__init__.py', '__main__.py', 'setup.py', 'conftest.py',
-                    'manage.py', 'wsgi.py', 'asgi.py']:
+    if filename in ['asgi.py', 'conftest.py', '__init__.py', '__main__.py',
+                    'manage.py', 'setup.py', 'wsgi.py']:
         return True
 
     # Skip test files (common patterns)
@@ -55,9 +56,9 @@ def should_skip(filepath: Path) -> bool:
         return True
 
     # Skip files in common directories to ignore
-    skip_dirs = {'venv', 'env', '.venv', 'node_modules', 'build', 'dist',
-                 '.tox', '__pycache__', '.pytest_cache', 'site-packages',
-                 'lint-rules'}  # Skip custom ansible lint rules
+    skip_dirs = {'build', 'dist', 'env', 'lint-rules',  # lint-rules: custom ansible-lint rules
+                 'node_modules', '__pycache__', '.pytest_cache', 'site-packages',
+                 '.tox', '.venv', 'venv'}
     if any(skip_dir in parts for skip_dir in skip_dirs):
         return True
 

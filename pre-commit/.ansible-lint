@@ -22,9 +22,9 @@ exclude_paths:
   - .cache/
   - .git/
   - .github/
-  - venv/
   - '*.pyc'
   - __pycache__/
+  - venv/
 
 # Ansible specific settings
 kinds:

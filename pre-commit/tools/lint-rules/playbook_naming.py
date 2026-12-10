@@ -33,7 +33,7 @@ def load_approved_verbs():
 APPROVED_VERBS = load_approved_verbs()
 
 
-class PlaybookNamingRule(AnsibleLintRule):
+class PlaybookNamingRule(AnsibleLintRule):  # pylint: disable=too-few-public-methods
     """
     Enforce playbook naming convention: verb-noun.yml
 
@@ -62,10 +62,7 @@ class PlaybookNamingRule(AnsibleLintRule):
     tags = ["formatting", "naming"]
     severity = "MEDIUM"
     version_added = "1.0.0"
-
-    def matchtask(self, _task, _file=None):
-        """Not used - we check filenames, not tasks."""
-        return False
+    version_changed = "1.0.0"
 
     def matchyaml(self, file: Lintable):
         """Check if playbook filename follows naming convention."""
